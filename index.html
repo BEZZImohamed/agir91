@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AGIR91 — Agir près de chez vous, à Ris-Orangis</title>
+<meta name="description" content="AGIR91, association loi 1901 à Ris-Orangis (Essonne). Inclusion sociale, accompagnement numérique et administratif, solidarité, mobilité et engagement de la jeunesse." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --encre:#112A38;
+    --gris:#4F5E66;
+    --action:#155CC9;
+    --action-clair:#2E86F0;
+    --terre:#1C7A68;
+    --brume:#E8EFF1;
+    --papier:#FBFAF7;
+    --blanc:#FFFFFF;
+    --bordure:rgba(17,42,56,0.12);
+    --ombre:0 18px 50px -28px rgba(17,42,56,0.45);
+    --r:18px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Hanken Grotesk',system-ui,-apple-system,sans-serif;
+    background:var(--papier);
+    color:var(--encre);
+    line-height:1.6;
+    font-size:18px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.04;letter-spacing:-0.02em;font-weight:700;}
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{width:min(1140px,92vw);margin-inline:auto;}
+
+  /* Accessibilité : lien d'évitement + focus visible */
+  .skip{position:absolute;left:-999px;top:0;background:var(--encre);color:#fff;padding:12px 18px;border-radius:0 0 12px 0;z-index:200;}
+  .skip:focus{left:0;}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--action);outline-offset:3px;border-radius:6px;}
+
+  /* ---------- En-tête ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(251,250,247,0.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--bordure);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 0;}
+  .logo{display:inline-flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.35rem;letter-spacing:-0.03em;}
+  .logo-caravane{width:42px;height:auto;flex:none;}
+  .logo .bleu{color:var(--action);}
+  .logo .badge{background:var(--action);color:#fff;font-size:.95rem;font-weight:800;padding:2px 9px;border-radius:8px;letter-spacing:.02em;}
+  .nav-links{display:flex;align-items:center;gap:28px;}
+  .nav-links a{font-size:.98rem;font-weight:600;color:var(--gris);transition:color .2s;}
+  .nav-links a:hover{color:var(--encre);}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Hanken Grotesk';font-weight:700;font-size:1rem;
+    padding:13px 22px;border-radius:999px;border:2px solid transparent;cursor:pointer;
+    transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-primary{background:var(--action);color:#fff;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px -12px rgba(21,92,201,.7);}
+  .btn-ghost{background:transparent;color:var(--encre);border-color:var(--bordure);}
+  .btn-ghost:hover{border-color:var(--encre);transform:translateY(-2px);}
+  .nav .btn{padding:10px 18px;}
+  .nav-toggle{display:none;}
+
+  /* ---------- Héros ---------- */
+  .hero{position:relative;padding:84px 0 96px;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:.86rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--terre);margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--terre);display:inline-block;}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.5rem);font-weight:800;}
+  .hero h1 .mot{position:relative;color:var(--action);white-space:nowrap;}
+  .hero h1 .mot svg{position:absolute;left:0;bottom:-.12em;width:100%;height:.32em;overflow:visible;}
+  .hero h1 .mot path{fill:none;stroke:var(--action-clair);stroke-width:7;stroke-linecap:round;
+    stroke-dasharray:480;stroke-dashoffset:480;animation:trace 1.1s .7s ease forwards;}
+  @keyframes trace{to{stroke-dashoffset:0;}}
+  .hero p.lede{font-size:1.18rem;color:var(--gris);max-width:34ch;margin:26px 0 32px;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;}
+
+  /* Motif réseau (lien social) */
+  .reseau{width:100%;height:auto;display:block;}
+  .reseau .lien{stroke:var(--terre);stroke-width:1.6;opacity:.28;}
+  .reseau .noeud{fill:var(--blanc);stroke:var(--encre);stroke-width:2;}
+  .reseau .noeud.actif{fill:var(--action);stroke:var(--action);}
+  .reseau g{transform-box:fill-box;transform-origin:center;}
+  .reseau .flotte{animation:flotte 6s ease-in-out infinite;}
+  .reseau .flotte.d{animation-delay:-2s;}
+  .reseau .flotte.t{animation-delay:-4s;}
+  @keyframes flotte{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+  .logo-emblem{background:var(--blanc);border:1px solid var(--bordure);border-radius:26px;padding:34px 30px;box-shadow:var(--ombre);max-width:430px;margin-inline:auto;}
+  .logo-emblem svg{width:100%;height:auto;display:block;}
+  .reveal.vu{opacity:1;transform:none;}
+  .d1{transition-delay:.06s;}.d2{transition-delay:.14s;}.d3{transition-delay:.22s;}.d4{transition-delay:.3s;}
+
+  /* ---------- Sections ---------- */
+  section{padding:88px 0;}
+  .section-tete{max-width:46ch;margin-bottom:48px;}
+  .section-tete .kicker{font-weight:700;color:var(--action);letter-spacing:.03em;text-transform:uppercase;font-size:.84rem;margin-bottom:14px;display:block;}
+  .section-tete h2{font-size:clamp(2rem,4vw,2.9rem);}
+  .section-tete p{color:var(--gris);margin-top:18px;font-size:1.12rem;}
+
+  /* Actions */
+  .actions{background:var(--brume);}
+  .grille{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  .grille-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .carte{
+    background:var(--blanc);border:1px solid var(--bordure);border-radius:var(--r);
+    padding:34px 32px;transition:transform .25s ease, box-shadow .25s ease;
+    position:relative;overflow:hidden;
+  }
+  .carte:hover{transform:translateY(-6px);box-shadow:var(--ombre);}
+  .carte .verbe{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.05rem;color:var(--action);text-transform:uppercase;letter-spacing:.05em;}
+  .carte .tag{display:inline-block;background:rgba(21,92,201,.1);color:var(--action);font-weight:700;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:18px;}
+  .projets{background:var(--papier);}
+  .carte .ico{width:46px;height:46px;border-radius:12px;background:var(--brume);display:grid;place-items:center;margin-bottom:20px;}
+  .carte .ico svg{width:24px;height:24px;stroke:var(--terre);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .carte h3{font-size:1.45rem;margin:6px 0 12px;}
+  .carte p{color:var(--gris);font-size:1.02rem;}
+
+  /* L'association */
+  .asso .asso-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .asso .texte p{color:var(--gris);font-size:1.12rem;margin-bottom:20px;}
+  .asso .texte p strong{color:var(--encre);font-weight:700;}
+  .fiche{background:var(--encre);color:#fff;border-radius:var(--r);padding:36px 34px;box-shadow:var(--ombre);}
+  .fiche h3{color:#fff;font-size:1.3rem;margin-bottom:24px;}
+  .fiche dl{display:grid;gap:18px;}
+  .fiche .ligne{display:grid;gap:3px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:16px;}
+  .fiche .ligne:last-child{border-bottom:0;padding-bottom:0;}
+  .fiche dt{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#9fb6c2;font-weight:700;}
+  .fiche dd{font-size:1.05rem;font-weight:500;}
+
+  /* S'impliquer */
+  .impliquer{background:var(--encre);color:#fff;border-radius:0;}
+  .impliquer .impliquer-in{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;}
+  .impliquer h2{color:#fff;font-size:clamp(2rem,4vw,3rem);}
+  .impliquer p{color:#c7d6dd;font-size:1.12rem;margin:20px 0 0;max-width:42ch;}
+  .voies{display:grid;gap:14px;}
+  .voie{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:20px 22px;border-radius:14px;}
+  .voie .n{font-family:'Bricolage Grotesque';font-weight:800;color:var(--action-clair);font-size:1.1rem;}
+  .voie h3{color:#fff;font-size:1.1rem;}
+  .voie p{color:#aebfc7;font-size:.98rem;margin:4px 0 0;}
+
+  /* Contact */
+  .contact .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+  .contact .gros{font-size:clamp(1.6rem,3vw,2.2rem);font-family:'Bricolage Grotesque';font-weight:700;line-height:1.15;}
+  .contact .gros a{color:var(--action);border-bottom:3px solid transparent;transition:border-color .2s;}
+  .contact .gros a:hover{border-color:var(--action);}
+  .contact .moyens{display:grid;gap:16px;}
+  .moyen{display:flex;gap:14px;align-items:center;font-size:1.05rem;}
+  .moyen svg{width:22px;height:22px;stroke:var(--terre);fill:none;stroke-width:2;flex:none;}
+  .placeholder{color:var(--action);font-weight:600;}
+
+  /* Pied de page */
+  footer{background:var(--papier);border-top:1px solid var(--bordure);padding:48px 0 40px;}
+  .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:flex-start;}
+  .foot-legal{font-size:.92rem;color:var(--gris);max-width:60ch;}
+  .foot-legal .l{display:block;margin-bottom:4px;}
+  .foot-legal b{color:var(--encre);}
+  .foot-bas{margin-top:32px;padding-top:24px;border-top:1px solid var(--bordure);font-size:.86rem;color:var(--gris);}
+
+  @media(max-width:880px){
+    .hero-grid,.asso .asso-grid,.impliquer .impliquer-in,.contact .contact-grid{grid-template-columns:1fr;}
+    .grille{grid-template-columns:1fr;}
+    .grille-3{grid-template-columns:1fr;}
+    .hero .visuel{order:-1;max-width:420px;margin-inline:auto;}
+    .nav-links{display:none;}
+    .nav-links.ouvert{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--papier);padding:24px 6vw;gap:18px;border-bottom:1px solid var(--bordure);}
+    .nav-toggle{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--bordure);border-radius:12px;background:transparent;cursor:pointer;}
+    .nav-toggle svg{width:24px;height:24px;stroke:var(--encre);stroke-width:2;}
+    section{padding:64px 0;}
+    .hero{padding:56px 0 64px;}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+    .reveal{opacity:1;transform:none;}
+    .hero h1 .mot path{stroke-dashoffset:0;}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#" aria-label="AGIR91, accueil"><svg class="logo-caravane" viewBox="0 0 50 34" aria-hidden="true"><rect x="2" y="5" width="44" height="21" rx="4" fill="var(--action)"/><rect x="6" y="9" width="15" height="7" rx="2" fill="#DCEAF6"/><rect x="35" y="9" width="9" height="15" rx="1.5" fill="#1147A8"/><rect x="2" y="23" width="44" height="3" rx="1.5" fill="#1147A8"/><g><circle cx="12" cy="28" r="3.4" fill="#232E35"/><circle cx="12" cy="28" r="1.4" fill="#C7D2D8"/><circle cx="19" cy="28" r="3.4" fill="#232E35"/><circle cx="19" cy="28" r="1.4" fill="#C7D2D8"/><circle cx="31" cy="28" r="3.4" fill="#232E35"/><circle cx="31" cy="28" r="1.4" fill="#C7D2D8"/><circle cx="38" cy="28" r="3.4" fill="#232E35"/><circle cx="38" cy="28" r="1.4" fill="#C7D2D8"/></g></svg><span>AGIR<span class="bleu">91</span></span></a>
+    <nav class="nav-links" id="menu" aria-label="Navigation principale">
+      <a href="#actions">Nos actions</a>
+      <a href="#projets">Nos projets</a>
+      <a href="#association">L'association</a>
+      <a href="#impliquer">S'impliquer</a>
+      <a href="#contact">Nous contacter</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <!-- HÉROS -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="texte">
+        <span class="eyebrow reveal">Association loi 1901 · Ris-Orangis · Essonne</span>
+        <h1 class="reveal d1">
+          <span class="mot">Agir<svg viewBox="0 0 200 20" aria-hidden="true" preserveAspectRatio="none"><path d="M4 13 C 50 4, 150 4, 196 12"/></svg></span> près de chez vous, pour que personne ne reste sur le côté.
+        </h1>
+        <p class="lede reveal d2">AGIR91 mène des actions concrètes pour l'inclusion sociale sur le territoire&nbsp;: accompagnement face au numérique et aux démarches, solidarité, mobilité et engagement des jeunes.</p>
+        <div class="hero-actions reveal d3">
+          <a href="#contact" class="btn btn-primary">Demander de l'aide</a>
+          <a href="#impliquer" class="btn btn-ghost">Devenir bénévole</a>
+        </div>
+      </div>
+
+      <div class="visuel reveal d2">
+        <div class="logo-emblem">
+          <svg viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo AGIR91 : une caravane portant la mention AGIR91, avec les mots d'ordre Accueillir, Conseiller, Orienter">
+            <!-- ombre au sol -->
+            <ellipse cx="180" cy="197" rx="148" ry="8" fill="#112A38" opacity="0.08"/>
+            <!-- carrosserie -->
+            <rect x="40" y="56" width="280" height="116" rx="20" fill="#155CC9"/>
+            <!-- toit -->
+            <path d="M40 78 Q40 56 60 56 L300 56 Q320 56 320 78 Z" fill="#1147A8"/>
+            <!-- baie vitrée -->
+            <rect x="56" y="80" width="150" height="36" rx="7" fill="#DCEAF6"/>
+            <line x1="106" y1="82" x2="106" y2="114" stroke="#155CC9" stroke-width="3"/>
+            <line x1="156" y1="82" x2="156" y2="114" stroke="#155CC9" stroke-width="3"/>
+            <!-- porte -->
+            <rect x="250" y="82" width="54" height="82" rx="8" fill="#1147A8"/>
+            <rect x="260" y="92" width="34" height="24" rx="4" fill="#DCEAF6"/>
+            <rect x="295" y="124" width="5" height="16" rx="2.5" fill="#DCEAF6"/>
+            <!-- nom (sticker) -->
+            <text x="142" y="151" text-anchor="middle" font-family="'Bricolage Grotesque',sans-serif" font-weight="800" font-size="34" letter-spacing="-1" fill="#FFFFFF">AGIR91</text>
+            <!-- bas de caisse -->
+            <rect x="40" y="162" width="280" height="10" rx="5" fill="#1147A8"/>
+            <!-- roues -->
+            <g>
+              <circle cx="90" cy="176" r="17" fill="#232E35"/><circle cx="90" cy="176" r="8.5" fill="#C7D2D8"/><circle cx="90" cy="176" r="2.8" fill="#232E35"/>
+              <circle cx="126" cy="176" r="17" fill="#232E35"/><circle cx="126" cy="176" r="8.5" fill="#C7D2D8"/><circle cx="126" cy="176" r="2.8" fill="#232E35"/>
+              <circle cx="230" cy="176" r="17" fill="#232E35"/><circle cx="230" cy="176" r="8.5" fill="#C7D2D8"/><circle cx="230" cy="176" r="2.8" fill="#232E35"/>
+              <circle cx="266" cy="176" r="17" fill="#232E35"/><circle cx="266" cy="176" r="8.5" fill="#C7D2D8"/><circle cx="266" cy="176" r="2.8" fill="#232E35"/>
+            </g>
+            <!-- séparateur -->
+            <line x1="74" y1="206" x2="286" y2="206" stroke="#155CC9" stroke-width="2" opacity="0.22"/>
+            <!-- mots d'ordre -->
+            <text x="180" y="232" text-anchor="middle" font-family="'Bricolage Grotesque',sans-serif" font-weight="700" font-size="18.5" letter-spacing="0.4" fill="#155CC9">Accueillir · Conseiller · Orienter</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOS ACTIONS -->
+  <section class="actions" id="actions">
+    <div class="wrap">
+      <div class="section-tete reveal">
+        <span class="kicker">Nos actions</span>
+        <h2>Trois pôles, une même idée&nbsp;: ne laisser personne de côté.</h2>
+        <p>Notre fil conducteur&nbsp;: que chacun, sur le territoire, garde accès à ses droits, à l'autonomie et au lien avec les autres.</p>
+      </div>
+      <div class="grille-3">
+        <article class="carte reveal d1">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <span class="verbe">Pôle 1</span>
+          <h3>Pôle numérique</h3>
+          <p>Aide aux démarches administratives et en ligne&nbsp;: préfecture, OFII, consulat, accès aux droits… Nous accompagnons pas à pas, sans jargon.</p>
+        </article>
+        <article class="carte reveal d2">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-1a6 6 0 0 1 12 0v1"/><path d="M16 3.6a3 3 0 0 1 0 6.8M21 21v-1a6 6 0 0 0-3-5.2"/></svg></div>
+          <span class="verbe">Pôle 2</span>
+          <h3>Inclusion solidaire</h3>
+          <p>Accompagner les personnes en situation de handicap, les personnes âgées et les personnes en difficulté, notamment dans leurs démarches MDPH.</p>
+        </article>
+        <article class="carte reveal d3">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+          <span class="verbe">Pôle 3</span>
+          <h3>Collecte &amp; distribution</h3>
+          <p>Collecte et distribution de kits d'hygiène et de première nécessité pour les personnes en difficulté, afin de préserver leur dignité au quotidien.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOS PROJETS -->
+  <section class="projets" id="projets">
+    <div class="wrap">
+      <div class="section-tete reveal">
+        <span class="kicker">Nos projets</span>
+        <h2>Ce que nous construisons pour demain.</h2>
+        <p>Des projets concrets, en préparation, pour aller plus loin auprès des personnes les plus fragiles. Votre soutien nous aide à les rendre réels.</p>
+      </div>
+      <div class="grille">
+        <article class="carte projet reveal d1">
+          <span class="tag">En projet</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="10" rx="2"/><path d="M16 9h3.5L22 12.5V16h-6z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></div>
+          <h3>Véhicule TPMR &amp; car solidaire</h3>
+          <p>Acquérir un véhicule adapté aux personnes à mobilité réduite et mettre en place un car solidaire, pour accompagner les personnes handicapées et âgées vers leurs rendez-vous, leurs soins et la vie du quartier.</p>
+        </article>
+        <article class="carte projet reveal d2">
+          <span class="tag">En projet</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h6a8 8 0 0 1 8 8"/><line x1="2" y1="12" x2="11" y2="12"/><line x1="4" y1="16" x2="4" y2="19"/><line x1="6.5" y1="16" x2="6.5" y2="20"/><line x1="9" y1="16" x2="9" y2="19"/></svg></div>
+          <h3>Espace douches &amp; hygiène</h3>
+          <p>Aménager un accès à des douches pour les personnes en difficulté, en complément des kits distribués, afin de préserver leur dignité et leur santé.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- L'ASSOCIATION -->
+  <section class="asso" id="association">
+    <div class="wrap asso-grid">
+      <div class="texte reveal">
+        <span class="kicker" style="color:var(--action);font-weight:700;letter-spacing:.03em;text-transform:uppercase;font-size:.84rem;display:block;margin-bottom:14px;">L'association</span>
+        <h2 style="font-size:clamp(2rem,4vw,2.9rem);margin-bottom:24px;">Une association de terrain, née d'un vécu.</h2>
+        <p>AGIR91 est une <strong>association loi 1901</strong> basée à Ris-Orangis, dans l'Essonne. Elle agit au plus près des habitants, là où les difficultés du quotidien se vivent vraiment.</p>
+        <p>Elle a été fondée par <strong>deux personnes reconnues travailleurs handicapés (RQTH)</strong>. Cette expérience du handicap, et des obstacles administratifs ou matériels qu'il entraîne, guide chacune de nos actions&nbsp;: nous savons de l'intérieur ce que veut dire «&nbsp;ne pas y arriver seul&nbsp;».</p>
+        <p>De cette conviction est née une mission simple&nbsp;: faire en sorte que chacun, quelle que soit sa situation, garde sa place dans la société.</p>
+      </div>
+      <aside class="fiche reveal d2" aria-label="Informations officielles de l'association">
+        <h3>Informations officielles</h3>
+        <dl>
+          <div class="ligne"><dt>Forme</dt><dd>Association loi 1901</dd></div>
+          <div class="ligne"><dt>Président</dt><dd>Boualem BEZZI</dd></div>
+          <div class="ligne"><dt>Siège social</dt><dd>4 rue Camille Flammarion<br>91130 Ris-Orangis</dd></div>
+          <div class="ligne"><dt>Numéro RNA</dt><dd>W912017059</dd></div>
+          <div class="ligne"><dt>Numéro SIRET</dt><dd>101 163 962 00018</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- S'IMPLIQUER -->
+  <section class="impliquer" id="impliquer">
+    <div class="wrap impliquer-in">
+      <div class="reveal">
+        <h2>Vous aussi, vous pouvez agir.</h2>
+        <p>AGIR91 avance grâce à l'engagement de chacun. Quelques heures, un savoir-faire, un soutien&nbsp;: tout compte.</p>
+        <a href="#contact" class="btn btn-primary" style="margin-top:28px;">Je veux participer</a>
+      </div>
+      <div class="voies reveal d2">
+        <div class="voie"><span class="n">→</span><div><h3>Devenir bénévole</h3><p>Accompagner les habitants, prêter main-forte sur le terrain, partager une compétence.</p></div></div>
+        <div class="voie"><span class="n">→</span><div><h3>Soutenir l'association</h3><p>Un don, du matériel, un local&nbsp;: chaque appui élargit ce que nous pouvons faire.</p></div></div>
+        <div class="voie"><span class="n">→</span><div><h3>Devenir partenaire</h3><p>Collectivités, entreprises, associations&nbsp;: agissons ensemble sur le territoire.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <span class="kicker" style="color:var(--action);font-weight:700;letter-spacing:.03em;text-transform:uppercase;font-size:.84rem;display:block;margin-bottom:14px;">Contact</span>
+        <p class="gros">Une question, un besoin d'aide, l'envie de nous rejoindre&nbsp;?<br><a href="mailto:agir91.assoc@gmail.com">Écrivez-nous.</a></p>
+      </div>
+      <div class="moyens reveal d2">
+        <div class="moyen"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>4 rue Camille Flammarion, 91130 Ris-Orangis</span></div>
+        <div class="moyen"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>agir91.assoc@gmail.com</span></div>
+        <div class="moyen"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>06 62 38 49 49</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#" aria-label="AGIR91"><svg class="logo-caravane" viewBox="0 0 50 34" aria-hidden="true"><rect x="2" y="5" width="44" height="21" rx="4" fill="var(--action)"/><rect x="6" y="9" width="15" height="7" rx="2" fill="#DCEAF6"/><rect x="35" y="9" width="9" height="15" rx="1.5" fill="#1147A8"/><rect x="2" y="23" width="44" height="3" rx="1.5" fill="#1147A8"/><g><circle cx="12" cy="28" r="3.4" fill="#232E35"/><circle cx="12" cy="28" r="1.4" fill="#C7D2D8"/><circle cx="19" cy="28" r="3.4" fill="#232E35"/><circle cx="19" cy="28" r="1.4" fill="#C7D2D8"/><circle cx="31" cy="28" r="3.4" fill="#232E35"/><circle cx="31" cy="28" r="1.4" fill="#C7D2D8"/><circle cx="38" cy="28" r="3.4" fill="#232E35"/><circle cx="38" cy="28" r="1.4" fill="#C7D2D8"/></g></svg><span>AGIR<span class="bleu">91</span></span></a>
+        <p style="color:var(--gris);margin-top:12px;max-width:30ch;">Agir près de chez vous, pour l'inclusion de tous, à Ris-Orangis.</p>
+      </div>
+      <div class="foot-legal">
+        <span class="l"><b>AGIR91</b> — Association régie par la loi du 1<sup>er</sup> juillet 1901</span>
+        <span class="l">Président&nbsp;: Boualem BEZZI</span>
+        <span class="l">Siège social&nbsp;: 4 rue Camille Flammarion, 91130 Ris-Orangis</span>
+        <span class="l">RNA&nbsp;: W912017059 · SIRET&nbsp;: 101 163 962 00018</span>
+      </div>
+    </div>
+    <div class="foot-bas">© <span id="annee"></span> AGIR91. Tous droits réservés.</div>
+  </div>
+</footer>
+
+<script>
+  // Menu mobile
+  const toggle=document.querySelector('.nav-toggle');
+  const menu=document.getElementById('menu');
+  toggle.addEventListener('click',()=>{
+    const ouvert=menu.classList.toggle('ouvert');
+    toggle.setAttribute('aria-expanded',ouvert);
+  });
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    menu.classList.remove('ouvert');toggle.setAttribute('aria-expanded',false);
+  }));
+
+  // Révélation au défilement
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);}});
+  },{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Année courante
+  document.getElementById('annee').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
